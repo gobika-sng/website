@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leafink – Your Words, Our Ink.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+
+    <style>
+      /* CSS Variables for White Theme */
+      :root {
+        --primary-green: #6fbf4a;
+        --dark-green: #4a7d32;
+        --background-light: #ffffff; /* Pure white for the body */
+        --card-light: #ffffff; /* Pure white for cards */
+        --text-dark: #212529; /* A soft black for text */
+        --text-secondary: #6c757d; /* Grey for secondary text */
+        --border-color: #dee2e6;
+      }
+
+      /* --- Global Styles & Resets --- */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: var(--background-light);
+        color: var(--text-dark);
+        line-height: 1.7;
+      }
+
+      /* --- Reusable Components --- */
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      section {
+        padding: 100px 0;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      h1,
+      h2,
+      h3 {
+        color: var(--text-dark);
+        font-weight: 600;
+      }
+
+      h2 {
+        font-size: 2.5rem;
+        text-align: center;
+        margin-bottom: 50px;
+        position: relative;
+      }
+
+      h2::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 4px;
+        background-color: var(--primary-green);
+        border-radius: 2px;
+        margin: 10px auto 0;
+      }
+
+      .glossy-button {
+        display: inline-block;
+        background-color: var(--primary-green);
+        color: #fff;
+        padding: 14px 28px;
+        text-decoration: none;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: 1px solid var(--primary-green);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .glossy-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(111, 191, 74, 0.3);
+        background-color: var(--dark-green);
+      }
+
+      /* --- Header / Navigation --- */
+      .header {
+        background-color: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+        padding: 15px 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo img {
+        height: 50px;
+      }
+
+      /* --- 1. Hero Section --- */
+      #hero {
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        background: linear-gradient(
+            rgba(0, 0, 0, 0.6),
+            rgba(0, 0, 0, 0.6)
+          ),
+          url("https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=1973&auto=format&fit=crop")
+            no-repeat center center/cover;
+        padding: 0 20px;
+      }
+
+      #hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 20px;
+        color: #fff; /* White text on dark image background */
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      #hero .tagline {
+        font-size: 1.5rem;
+        color: #f0f0f0; /* Light text on dark image background */
+        margin-bottom: 30px;
+        font-weight: 400;
+      }
+
+      /* --- 2. Vision & Mission --- */
+      .vision-mission-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        text-align: center;
+      }
+
+      .vision-mission-grid h3 {
+        font-size: 1.8rem;
+        color: var(--primary-green);
+        margin-bottom: 15px;
+      }
+
+      .vision-mission-grid p {
+        color: var(--text-secondary);
+      }
+
+      /* --- 3. Target Audience --- */
+      .audience-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+
+      .card {
+        background-color: var(--card-light);
+        padding: 40px 30px;
+        border-radius: 12px;
+        text-align: center;
+        border: 1px solid var(--border-color);
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+        border-color: var(--primary-green);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .card .icon {
+        font-size: 3rem;
+        margin-bottom: 20px;
+      }
+
+      .card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+      }
+
+      .card p {
+        color: var(--text-secondary);
+      }
+
+      /* --- 4 & 5. Problems vs Solutions --- */
+      .problems-solutions-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+      }
+
+      .problems-solutions-grid h3 {
+        font-size: 1.8rem;
+        margin-bottom: 20px;
+        text-align: center;
+      }
+
+      .problems-solutions-grid ul {
+        list-style: none;
+      }
+
+      .problems-solutions-grid ul li {
+        background-color: var(--card-light);
+        padding: 15px 20px;
+        margin-bottom: 10px;
+        border-radius: 8px;
+        border-left: 4px solid;
+        transition: background-color 0.3s;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+      }
+
+      .problems-col ul li {
+        border-color: #e74c3c; /* Red for problems */
+      }
+
+      .solutions-col ul li {
+        border-color: var(--primary-green); /* Green for solutions */
+      }
+
+      .solutions-col ul li::before {
+        content: "✅ ";
+        margin-right: 8px;
+      }
+
+      /* --- 6. Services --- */
+      .services-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+
+      .service-box {
+        background: var(--card-light);
+        padding: 30px;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 5px 25px rgba(0, 0, 0, 0.07);
+      }
+
+      .service-box h3 {
+        color: var(--primary-green);
+        margin-bottom: 20px;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 10px;
+      }
+
+      .service-box ul {
+        list-style-position: inside;
+        color: var(--text-secondary);
+      }
+
+      .service-box ul li {
+        margin-bottom: 10px;
+      }
+
+      /* --- 7. Workflow --- */
+      .workflow-timeline {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+      }
+
+      .timeline-item {
+        background: var(--card-light);
+        padding: 20px 30px;
+        border-radius: 10px;
+        width: 45%;
+        position: relative;
+        margin-bottom: 40px;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      .workflow-timeline::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: var(--border-color);
+        transform: translateX(-50%);
+        z-index: -1;
+        border-radius: 2px;
+      }
+
+      .timeline-item:nth-child(odd) {
+        align-self: flex-start;
+      }
+
+      .timeline-item:nth-child(even) {
+        align-self: flex-end;
+      }
+
+      .timeline-item::after {
+        content: "";
+        position: absolute;
+        top: 25px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background-color: var(--background-light);
+        border: 4px solid var(--primary-green);
+      }
+
+      .timeline-item:nth-child(odd)::after {
+        right: -42px;
+      }
+
+      .timeline-item:nth-child(even)::after {
+        left: -42px;
+      }
+
+      .timeline-item h4 {
+        font-size: 1.2rem;
+        color: var(--primary-green);
+      }
+
+      /* --- 8 & 9. Revenue & Timeline --- */
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+      }
+
+      .info-box ul li {
+        margin-bottom: 10px;
+        color: var(--text-secondary);
+        list-style-type: none;
+      }
+
+      .info-box h3 {
+        text-align: left;
+      }
+
+      .info-box h3::after {
+        margin: 10px 0 20px 0;
+      }
+
+      /* --- 10. Footer / Contact --- */
+      footer {
+        background-color: #e9ecef;
+        color: var(--text-secondary);
+        text-align: center;
+        padding: 60px 0;
+      }
+
+      footer h2 {
+        margin-bottom: 20px;
+      }
+
+      .contact-info p {
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+      }
+
+      .contact-info a {
+        color: var(--primary-green);
+        text-decoration: none;
+        transition: color 0.3s;
+        font-weight: 600;
+      }
+
+      .contact-info a:hover {
+        text-decoration: underline;
+      }
+
+      .social-links a {
+        color: var(--text-dark);
+        font-size: 1.5rem;
+        margin: 0 15px;
+        transition: color 0.3s;
+      }
+
+      .social-links a:hover {
+        color: var(--primary-green);
+      }
+
+      /* --- Responsive Design --- */
+      @media (max-width: 992px) {
+        h2 {
+          font-size: 2.2rem;
+        }
+        .vision-mission-grid {
+          grid-template-columns: 1fr;
+        }
+        .audience-cards {
+          grid-template-columns: 1fr;
+        }
+        .problems-solutions-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        #hero h1 {
+          font-size: 2.5rem;
+        }
+        #hero .tagline {
+          font-size: 1.2rem;
+        }
+        section {
+          padding: 80px 0;
+        }
+        .services-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .workflow-timeline::after {
+          left: 20px;
+        }
+        .timeline-item {
+          width: 100%;
+          align-self: flex-end !important;
+          padding-left: 60px;
+        }
+        .timeline-item::after {
+          left: -10px !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container navbar">
+        <a href="#hero" class="logo">
+          <img src="Logo.png" alt="Leafink Logo" />
+        </a>
+        <a href="#contact" class="glossy-button">Contact Us</a>
+      </div>
+    </header>
+
+    <section id="hero">
+      <h1>Your Words, Our Ink.</h1>
+      <p class="tagline">
+        The simplest way for authors & institutions in India to publish
+        professionally.
+      </p>
+      <a href="#services" class="glossy-button">Get Started</a>
+    </section>
+
+    <main>
+      <section id="vision-mission" class="container">
+        <h2>Our Purpose</h2>
+        <div class="vision-mission-grid">
+          <div class="vision">
+            <h3>Our Vision</h3>
+            <p>
+              To empower authors, schools, and colleges by providing a
+              transparent, affordable, and hassle-free publishing service in
+              India.
+            </p>
+          </div>
+          <div class="mission">
+            <h3>Our Mission</h3>
+            <p>
+              Help authors self-publish without upfront risks while supporting
+              schools & institutions with flexible and affordable printing.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="audience" class="container">
+        <h2>Who We Serve</h2>
+        <div class="audience-cards">
+          <div class="card">
+            <div class="icon">✍️</div>
+            <h3>Independent Authors</h3>
+            <p>
+              Writers of novels, poetry, or academic works looking for a trusted
+              publishing partner.
+            </p>
+          </div>
+          <div class="card">
+            <div class="icon">🏫</div>
+            <h3>Educational Institutions</h3>
+            <p>
+              Schools & colleges needing textbooks, annual magazines, and
+              research papers printed.
+            </p>
+          </div>
+          <div class="card">
+            <div class="icon">📊</div>
+            <h3>Small Businesses</h3>
+            <p>
+              Companies needing training manuals, professional guides, and
+              marketing booklets.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="solution" class="container">
+        <h2>The Leafink Difference</h2>
+        <div class="problems-solutions-grid">
+          <div class="problems-col">
+            <h3>Market Problems</h3>
+            <ul>
+              <li>Initial payments before knowing quality</li>
+              <li>No preview before print</li>
+              <li>Slow communication</li>
+              <li>Weak tracking system</li>
+              <li>Expensive existing solutions</li>
+            </ul>
+          </div>
+          <div class="solutions-col">
+            <h3>Leafink’s Solutions</h3>
+            <ul>
+              <li>Digital preview before you pay</li>
+              <li>Transparent order tracking</li>
+              <li>Multiple communication channels</li>
+              <li>Affordable, India-first model</li>
+              <li>Flexible order size (from 1 to 1000+)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="container">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+          <div class="service-box">
+            <h3>For Authors</h3>
+            <ul>
+              <li>Manuscript-to-book conversion</li>
+              <li>Professional cover design & formatting</li>
+              <li>Printing on demand (any number of copies)</li>
+              <li>Courier delivery with live tracking</li>
+              <li>E-book creation (Kindle-ready)</li>
+            </ul>
+          </div>
+          <div class="service-box">
+            <h3>For Schools & Colleges</h3>
+            <ul>
+              <li>Annual reports, magazines, & journals</li>
+              <li>Customized textbooks & study notes</li>
+              <li>Seminar proceedings & research compilations</li>
+              <li>Bulk discounted printing</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="workflow" class="container">
+        <h2>How It Works</h2>
+        <div class="workflow-timeline">
+          <div class="timeline-item">
+            <h4>1. Upload Manuscript</h4>
+          </div>
+          <div class="timeline-item">
+            <h4>2. Formatting & Cover Design</h4>
+          </div>
+          <div class="timeline-item">
+            <h4>3. Preview & Approval</h4>
+          </div>
+          <div class="timeline-item">
+            <h4>4. Printing Partner → Print</h4>
+          </div>
+          <div class="timeline-item">
+            <h4>5. Courier → Deliver</h4>
+          </div>
+          <div class="timeline-item">
+            <h4>6. Track via Your Dashboard</h4>
+          </div>
+        </div>
+      </section>
+
+      <section id="growth" class="container">
+        <div class="info-grid">
+          <div class="info-box revenue-model">
+            <h3>Our Business Model</h3>
+            <ul>
+              <li>➡️ Printing Margin (20–40%)</li>
+              <li>➡️ Add-on Services (Editing, ISBN, etc.)</li>
+              <li>➡️ Institutional Subscriptions</li>
+            </ul>
+          </div>
+          <div class="info-box growth-timeline">
+            <h3>Our Growth Timeline</h3>
+            <ul>
+              <li>📅 Month 1–2 → Build MVP & partner with printers</li>
+              <li>📅 Month 3–6 → Launch for authors, grow on social media</li>
+              <li>📅 Month 6–12 → Expand into schools/colleges</li>
+              <li>📅 Year 2 → Launch eBook publishing services</li>
+              <li>📅 Year 3 → Achieve Pan-India operations</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact">
+      <div class="container">
+        <h2>Get in Touch</h2>
+        <div class="contact-info">
+          <p>Ready to publish your work? Contact us today!</p>
+          <p>
+            📧 Email:
+            <a href="mailto:rgobika78@gmail.com">rgobika78@gmail.com</a>
+          </p>
+          <p>
+            📞 Phone: <a href="tel:+917550229421">+91 75502 29421</a>
+          </p>
+        </div>
+
+        <div class="social-links">
+          <a
+            href="https://www.linkedin.com/in/gobika-r-b69265333"
+            aria-label="LinkedIn"
+            target="_blank"
+            ><i class="fab fa-linkedin-in"></i
+          ></a>
+
+          <a
+            href="https://github.com/gobika-sng"
+            aria-label="GitHub"
+            target="_blank"
+            ><i class="fab fa-github"></i
+          ></a>
+
+          <a
+            href="https://wa.me/917550229421"
+            aria-label="WhatsApp"
+            target="_blank"
+            ><i class="fab fa-whatsapp"></i
+          ></a>
+        </div>
+
+        <p style="margin-top: 40px; font-size: 0.9rem">
+          &copy; 2025 Leafink. All Rights Reserved.
+        </p>
+
+        <p style="margin-top: 10px; font-size: 0.8rem; color: #888">
+          Coded by Sample
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
